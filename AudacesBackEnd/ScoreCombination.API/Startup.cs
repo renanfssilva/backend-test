@@ -8,7 +8,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.PlatformAbstractions;
 using Microsoft.OpenApi.Models;
 using ScoreCombination.Infrastructure.CrossCutting.IOC;
 using ScoreCombination.Infrastructure.Data.Database;
@@ -46,7 +45,7 @@ namespace ScoreCombination.API
                         }
                     });
 
-                var basePath = PlatformServices.Default.Application.ApplicationBasePath;
+                var basePath = AppContext.BaseDirectory;
                 var fileName = typeof(Startup).GetTypeInfo().Assembly.GetName().Name + ".xml";
 
                 c.IncludeXmlComments(Path.Combine(basePath, fileName));

@@ -1,25 +1,25 @@
-﻿using System;
+using System;
 using System.Linq;
-using AutoMapper;
+using Mapster;
 using ScoreCombination.Application.Dtos;
 using ScoreCombination.Domain.Entities;
 
 namespace ScoreCombination.Application.Mappers
 {
-    public class ModelToDtoScoreCombinationRecord : Profile
+    public class ModelToDtoScoreCombinationRecord : IRegister
     {
-        public ModelToDtoScoreCombinationRecord()
+        public void Register(TypeAdapterConfig config)
         {
-            ScoreCombinationRecordDtoMap();
+            ScoreCombinationRecordDtoMap(config);
         }
 
-        private void ScoreCombinationRecordDtoMap()
+        private static void ScoreCombinationRecordDtoMap(TypeAdapterConfig config)
         {
-            CreateMap<ScoreCombinationRecord, ScoreCombinationRecordDto>()
-                .ForMember(dest => dest.Sequence, opt => opt.MapFrom(src => src.Sequence.Split(',', StringSplitOptions.TrimEntries).Select(long.Parse).ToList()))
-                .ForMember(dest => dest.Target, opt => opt.MapFrom(src => src.Target))
-                .ForMember(dest => dest.Combination, opt => opt.MapFrom(src => src.Combination.Split(',', StringSplitOptions.TrimEntries).Select(long.Parse).ToList()))
-                .ForMember(dest => dest.Date, opt => opt.MapFrom(src => src.Date));
+            config.NewConfig<ScoreCombinationRecord, ScoreCombinationRecordDto>()
+                .Map(dest => dest.Sequence, src => src.Sequence.Split(',', StringSplitOptions.TrimEntries).Select(long.Parse).ToList())
+                .Map(dest => dest.Target, src => src.Target)
+                .Map(dest => dest.Combination, src => src.Combination.Split(',', StringSplitOptions.TrimEntries).Select(long.Parse).ToList())
+                .Map(dest => dest.Date, src => src.Date);
         }
     }
 }

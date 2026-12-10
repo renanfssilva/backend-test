@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using AutoMapper;
+using MapsterMapper;
 using ScoreCombination.Application.Dtos;
 using ScoreCombination.Application.Interfaces;
 using ScoreCombination.Domain.Entities;
