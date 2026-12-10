@@ -1,21 +1,21 @@
-﻿using AutoMapper;
+using Mapster;
 using ScoreCombination.Application.Dtos;
 using ScoreCombination.Domain.Entities;
 
 namespace ScoreCombination.Application.Mappers
 {
-    public class ModelToDtoScoreCombinationRequest : Profile
+    public class ModelToDtoScoreCombinationRequest : IRegister
     {
-        public ModelToDtoScoreCombinationRequest()
+        public void Register(TypeAdapterConfig config)
         {
-            ScoreCombinationRequestDtoMap();
+            ScoreCombinationRequestDtoMap(config);
         }
 
-        private void ScoreCombinationRequestDtoMap()
+        private static void ScoreCombinationRequestDtoMap(TypeAdapterConfig config)
         {
-            CreateMap<ScoreCombinationRequest, ScoreCombinationRequestDto>()
-                .ForMember(dest => dest.Sequence, opt => opt.MapFrom(src => src.Sequence))
-                .ForMember(dest => dest.Target, opt => opt.MapFrom(src => src.Target));
+            config.NewConfig<ScoreCombinationRequest, ScoreCombinationRequestDto>()
+                .Map(dest => dest.Sequence, src => src.Sequence)
+                .Map(dest => dest.Target, src => src.Target);
         }
     }
 }

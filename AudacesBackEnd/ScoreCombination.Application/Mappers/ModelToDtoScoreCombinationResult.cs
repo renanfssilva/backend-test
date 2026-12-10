@@ -1,20 +1,20 @@
-﻿using AutoMapper;
+using Mapster;
 using ScoreCombination.Application.Dtos;
 using ScoreCombination.Domain.Entities;
 
 namespace ScoreCombination.Application.Mappers
 {
-    public class ModelToDtoScoreCombinationResult : Profile
+    public class ModelToDtoScoreCombinationResult : IRegister
     {
-        public ModelToDtoScoreCombinationResult()
+        public void Register(TypeAdapterConfig config)
         {
-            ScoreCombinationResultDtoMap();
+            ScoreCombinationResultDtoMap(config);
         }
 
-        private void ScoreCombinationResultDtoMap()
+        private static void ScoreCombinationResultDtoMap(TypeAdapterConfig config)
         {
-            CreateMap<ScoreCombinationResult, ScoreCombinationResultDto>()
-                .ForMember(dest => dest.Combination, opt => opt.MapFrom(src => src.Combination));
+            config.NewConfig<ScoreCombinationResult, ScoreCombinationResultDto>()
+                .Map(dest => dest.Combination, src => src.Combination);
         }
     }
 }
